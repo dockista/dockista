@@ -1,0 +1,91 @@
+/* The width is also in tab-list.ts. It is fixed, so that the list does not jump while filtering. */
+.dk-list { width: 280px; max-width: 100%; }
+.dk-list__search {
+  box-sizing: border-box;
+  width: calc(100% - 16px);
+  margin: 4px 8px 8px;
+  padding: 5px 8px;
+  border: 1px solid var(--dk-color-border, #3c3c3c);
+  background-color: var(--dk-color-surface, #252526);
+  color: var(--dk-color-text, #d4d4d4);
+  font: inherit;
+}
+.dk-list__options {
+  max-height: min(360px, 60vh);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  outline: none;
+}
+.dk-list__title {
+  padding: 8px 12px 4px;
+  color: var(--dk-color-tab-text, #969696);
+  font-size: 11px;
+}
+.dk-list__item {
+  display: flex;
+  gap: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+.dk-list__item:hover, .dk-list__item[aria-selected='true'] { background-color: var(--dk-color-tab-bg-hover, #353535); }
+.dk-list__item[aria-selected='true'] {
+  outline: 2px solid var(--dk-color-focus-ring, #4a9eff);
+  outline-offset: -2px;
+}
+.dk-list__item[aria-current]::after {
+  margin-inline-start: auto;
+  content: '\2713';
+  /* aria-current says it already. Older browsers skip this line. */
+  content: '\2713' / '';
+}
+.dk-list__label, .dk-list__hint {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* The title is what people look for, so the hint gets shorter first. */
+.dk-list__label { flex: 0 1 auto; }
+.dk-list__hint { flex: 0 1000 auto; color: var(--dk-color-tab-text, #969696); }
+.dk-list__status:not(:empty) { padding: 6px 12px 2px; color: var(--dk-color-tab-text, #969696); }
+
+/* Several rows of tabs. The header is as high as the rows there are. */
+.dk-header--rows { height: auto; align-items: flex-start; }
+.dk-header--rows > :not(.dk-tabs) { min-height: var(--dk-header-height, 32px); }
+.dk-tabs--rows {
+  flex-wrap: wrap;
+  max-height: calc(var(--dk-tab-rows) * var(--dk-header-height, 32px));
+  overflow: hidden;
+}
+.dk-tabs--rows > .dk-tab {
+  height: var(--dk-header-height, 32px);
+  padding-block: 0;
+  /* Pinned tabs are simply the first ones. The place where they would stick is only right for a
+     single row. */
+  inset: auto !important;
+}
+/* A closed area shows one row and has a fixed size, see edges.ts. */
+.dk-edge--closed .dk-tabs--rows { --dk-tab-rows: 1 !important; }
+
+/* Columns at the side. Browsers do not make a column that wraps any wider, but in vertical writing
+   the same is a row, and that grows. */
+:is(.dk-header-left, .dk-header-right) > .dk-header--rows {
+  flex-direction: row;
+  width: auto;
+  min-width: var(--dk-side-header-width, var(--dk-header-height, 32px));
+  writing-mode: vertical-lr;
+}
+:is(.dk-header-left, .dk-header-right) > .dk-header--rows > :not(.dk-tabs) { writing-mode: horizontal-tb; }
+:is(.dk-header-left, .dk-header-right) > .dk-header--rows > .dk-tabs--rows {
+  flex-direction: row;
+  max-width: calc(var(--dk-tab-rows) * var(--dk-side-header-width, var(--dk-header-height, 32px)));
+  max-height: none;
+  overflow: hidden;
+}
+:is(.dk-header-left, .dk-header-right) > .dk-header--rows > .dk-tabs--rows > .dk-tab {
+  box-sizing: border-box;
+  width: var(--dk-side-header-width, var(--dk-header-height, 32px));
+  height: auto;
+}
+/* Vertical writing from right to left would start at the bottom. */
+:is(.dk-header-left, .dk-header-right) > .dk-header--rows:dir(rtl),
+:is(.dk-header-left, .dk-header-right) > .dk-header--rows > .dk-tabs--rows:dir(rtl) { flex-direction: row-reverse; }

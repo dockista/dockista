@@ -1,0 +1,126 @@
+/* Parts that optional features put into tabs and headers. */
+.dk-tab[hidden] { display: none; }
+.dk-tab--custom > .dk-tab__title, .dk-tab--renaming > :is(.dk-tab__title, .dk-tab__custom, .dk-tab__close) { display: none; }
+.dk-tab__custom { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.dk-tab__icon {
+  display: flex;
+  flex: none;
+  margin-inline-end: 6px;
+}
+.dk-tab__icon > svg { width: 16px; height: 16px; }
+.dk-tab__badge {
+  flex: none;
+  margin-inline-start: 6px;
+  min-width: 16px;
+  padding: 0 4px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  background-color: var(--dk-color-badge-bg, var(--dk-color-tab-focused-bg, #4d8bf0));
+  color: var(--dk-color-badge-text, #000);
+  font-size: 11px;
+  line-height: 16px;
+  text-align: center;
+}
+/* A number stays level where the tabs are at the side. */
+[aria-orientation='vertical'] > .dk-tab > .dk-tab__badge { writing-mode: horizontal-tb; margin-inline-start: 0; margin-block-start: 6px; }
+.dk-tab__input {
+  width: auto;
+  max-width: 100%;
+  padding: 1px 4px;
+  border: 1px solid var(--dk-color-focus-ring, #4a9eff);
+  background-color: var(--dk-color-surface, #252526);
+  color: var(--dk-color-text, #d4d4d4);
+  font: inherit;
+}
+
+/* Pinned tabs stay at the start while the others scroll below them. */
+.dk-tab--pinned { position: sticky; z-index: 1; }
+.dk-tab--pinned > .dk-tab__close { display: none; }
+.dk-tab__pin, .dk-add {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--dk-color-control, #969696);
+  cursor: pointer;
+}
+.dk-tab__pin { margin-inline: 3px -5px; }
+:is(.dk-tab__pin, .dk-add):hover { color: var(--dk-color-control-hover, #ffffff); }
+.dk-add:focus-visible { outline: 2px solid var(--dk-color-focus-ring, #4a9eff); outline-offset: -2px; }
+:is(.dk-tab__pin, .dk-add) > svg { pointer-events: none; }
+.dk-tab--compact { padding-inline: 10px; }
+.dk-tab--compact > .dk-tab__pin { display: none; }
+.dk-tab--compact > .dk-tab__title { max-width: 3ch; text-overflow: clip; }
+.dk-tab--compact > .dk-tab__icon { margin-inline-end: 0; }
+.dk-tab--compact > .dk-tab__icon ~ .dk-tab__title { display: none; }
+.dk-header--pinned-row { height: auto; min-height: var(--dk-header-height, 32px); }
+.dk-header--pinned-row > .dk-tabs { flex-wrap: wrap; }
+.dk-header--pinned-row > .dk-tabs > .dk-tab { height: var(--dk-header-height, 32px); }
+.dk-tabs__break { flex-basis: 100%; }
+
+/* Tabs that make room for a dragged one. */
+.dk-tabs--smooth > * {
+  transition:
+    transform var(--dk-transition-speed, 150ms),
+    background-color var(--dk-transition-speed, 150ms),
+    color var(--dk-transition-speed, 150ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .dk-tabs--smooth > * { transition: none; }
+}
+
+.dk-slot { display: flex; flex: none; align-items: center; }
+/* The free part of the header is then behind the slot and not behind the tabs. */
+.dk-header--after-tabs > .dk-tabs { flex: 0 1 auto; }
+.dk-header--after-tabs > .dk-slot--afterTabs { flex: 1 0 auto; }
+
+/* One tab alone takes the whole width: put this class on the root. */
+.dk-root.dk-wide-single-tab .dk-tab:only-child { flex: 1; max-width: none; }
+
+.dk-splitter--cross { cursor: move; background-color: var(--dk-color-splitter-hover, #007acc); }
+
+.dk-empty { position: absolute; inset: 0; overflow: auto; }
+.dk-stack > .dk-empty { position: relative; flex: 1; inset: auto; }
+
+/* The strip and its header step aside, so that tabs and panels are items of the same column. */
+.dk-stack--accordion > .dk-header, .dk-stack--accordion > .dk-header > .dk-tabs { display: contents; }
+.dk-stack--accordion > .dk-header > .dk-controls {
+  order: 0;
+  justify-content: flex-end;
+  background-color: var(--dk-color-header-bg, #2d2d2d);
+}
+.dk-stack--accordion > .dk-header > .dk-tabs > .dk-tab {
+  flex: none;
+  max-width: none;
+  height: var(--dk-header-height, 32px);
+  border: none;
+  border-bottom: 1px solid var(--dk-color-border, #3c3c3c);
+}
+.dk-stack--accordion > .dk-header > .dk-tabs > .dk-tab > .dk-tab__title { flex: 1; }
+.dk-stack--accordion > .dk-header > .dk-slot { flex: none; background-color: var(--dk-color-header-bg, #2d2d2d); }
+/* The button for a new panel comes after the last section. */
+.dk-stack--accordion > .dk-header > .dk-slot--afterTabs { order: 9999; }
+.dk-stack--accordion > .dk-content { min-height: 0; }
+/* An arrow that points down where the section is open. */
+.dk-stack--accordion > .dk-header > .dk-tabs > .dk-tab::after {
+  content: '';
+  order: -1;
+  flex: none;
+  width: 5px;
+  height: 5px;
+  margin-inline-end: 10px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  rotate: -45deg;
+  transition: rotate var(--dk-transition-speed, 150ms);
+}
+.dk-stack--accordion:dir(rtl) > .dk-header > .dk-tabs > .dk-tab::after { rotate: 135deg; }
+.dk-stack--accordion > .dk-header > .dk-tabs > .dk-tab[aria-expanded='true']::after { rotate: 45deg; }
+@media (prefers-reduced-motion: reduce) {
+  .dk-stack--accordion > .dk-header > .dk-tabs > .dk-tab::after { transition: none; }
+}

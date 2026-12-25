@@ -1,0 +1,17 @@
+# Normalize to LF in the repository and on checkout, so a Windows contributor and a
+# Linux one never produce whole-file diffs against each other.
+* text=auto eol=lf
+
+# Never touched by line-ending normalization.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webm binary
+*.mp4 binary
+*.woff binary
+*.woff2 binary
+*.ico binary
+
+# Generated — collapse in review and keep out of language stats.
+pnpm-lock.yaml linguist-generated=true -diff

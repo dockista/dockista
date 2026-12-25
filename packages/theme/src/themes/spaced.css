@@ -1,0 +1,80 @@
+/* Not a theme but a look that goes with every theme: `dk-spaced` on the root turns the groups into
+   cards with a gap between them. The gap is the track of the splitters, so its width is the
+   `splitterSize` of the renderer. 8 suits it. The theme manager writes `--dk-border-radius` to the
+   root's style, so the radius of the cards has a variable of its own. */
+
+/* The gap around the layout is a margin of its content. The padding of the root belongs to the
+   areas at the rim. */
+.dk-root.dk-spaced > :is(.dk-row, .dk-column, .dk-stack, .dk-content),
+.dk-root.dk-spaced > :is(.dk-row, .dk-column) .dk-maximized {
+  width: calc(100% - 2 * var(--dk-splitter-size));
+  height: calc(100% - 2 * var(--dk-splitter-size));
+  margin: var(--dk-splitter-size);
+}
+
+.dk-root.dk-spaced .dk-stack,
+.dk-root.dk-spaced > .dk-content {
+  box-sizing: border-box;
+  /* Some themes have the same color for the panels and for what is behind them. */
+  border: 1px solid var(--dk-color-border, #3c3c3c);
+  border-radius: var(--dk-card-radius, 8px);
+}
+
+/* A card cuts off what reaches into its corners. The tabs and buttons keep away from them, or
+   the focus ring of the first tab would lose its corner. */
+.dk-root.dk-spaced .dk-header { padding: 0 var(--dk-card-radius, 8px); }
+.dk-root.dk-spaced :is(.dk-header-left, .dk-header-right) > .dk-header { padding: var(--dk-card-radius, 8px) 0; }
+/* Here the tabs are as wide as the card. The ring follows the corners of the tab. */
+.dk-root.dk-spaced .dk-stack--accordion .dk-tab:first-child {
+  border-start-start-radius: var(--dk-card-radius, 8px);
+  border-start-end-radius: var(--dk-card-radius, 8px);
+}
+.dk-root.dk-spaced .dk-stack--accordion .dk-tab:last-child {
+  border-end-start-radius: var(--dk-card-radius, 8px);
+  border-end-end-radius: var(--dk-card-radius, 8px);
+}
+
+/* The whole gap can be dragged, but only a line in the middle of it lights up. */
+.dk-root.dk-spaced :is(.dk-splitter, .dk-edge__sash) {
+  box-sizing: border-box;
+  padding: calc(var(--dk-splitter-size) / 4);
+  background-clip: content-box;
+  border-radius: var(--dk-splitter-size);
+}
+
+.dk-root.dk-spaced .dk-drop-indicator { border-radius: var(--dk-card-radius, 8px); }
+
+/* A window is one card, whatever is in it. The body cuts off the panel at the lower corners,
+   the window itself must not: its handles lie outside. */
+.dk-root.dk-spaced .dk-float { border-radius: var(--dk-card-radius, 8px); }
+.dk-root.dk-spaced .dk-float__bar {
+  border-start-start-radius: calc(var(--dk-card-radius, 8px) - 1px);
+  border-start-end-radius: calc(var(--dk-card-radius, 8px) - 1px);
+}
+.dk-root.dk-spaced .dk-float__body {
+  overflow: hidden;
+  border-end-start-radius: calc(var(--dk-card-radius, 8px) - 1px);
+  border-end-end-radius: calc(var(--dk-card-radius, 8px) - 1px);
+}
+
+/* An area at the rim has the gap on three sides. On the fourth it is the one around the layout,
+   and the handle moves over into that. */
+.dk-root.dk-spaced > .dk-edge { box-sizing: border-box; }
+.dk-root.dk-spaced > .dk-edge:not(.dk-edge--peek) { background-color: transparent; }
+.dk-root.dk-spaced > .dk-edge--left { padding: var(--dk-splitter-size) 0 var(--dk-splitter-size) var(--dk-splitter-size); }
+.dk-root.dk-spaced > .dk-edge--right { padding: var(--dk-splitter-size) var(--dk-splitter-size) var(--dk-splitter-size) 0; }
+.dk-root.dk-spaced > .dk-edge--top { padding: var(--dk-splitter-size) var(--dk-splitter-size) 0; }
+.dk-root.dk-spaced > .dk-edge--bottom { padding: 0 var(--dk-splitter-size) var(--dk-splitter-size); }
+.dk-root.dk-spaced > .dk-edge--left > .dk-edge__sash { translate: 100%; }
+.dk-root.dk-spaced > .dk-edge--right > .dk-edge__sash { translate: -100%; }
+.dk-root.dk-spaced > .dk-edge--top > .dk-edge__sash { translate: 0 100%; }
+.dk-root.dk-spaced > .dk-edge--bottom > .dk-edge__sash { translate: 0 -100%; }
+/* A folded area is exactly as wide as its tabs, and one that lies above the layout has no gap. */
+.dk-root.dk-spaced > :is(.dk-edge--closed, .dk-edge--peek) { padding: 0; }
+.dk-root.dk-spaced > .dk-edge--peek { border-radius: var(--dk-card-radius, 8px); }
+.dk-root.dk-spaced > .dk-edge--peek > .dk-edge__sash { translate: none; }
+
+.dk-root.dk-spaced :is(.dk-float, .dk-edge--closed) .dk-stack {
+  border: 0;
+  border-radius: 0;
+}

@@ -1,0 +1,15 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    // Angular decorators. useDefineForClassFields:false is the Angular-required field
+    // semantics; experimentalDecorators lets esbuild (vitest) emit runtime-executable
+    // decorators so test components JIT-compile.
+    "experimentalDecorators": true,
+    "useDefineForClassFields": false
+  },
+  "angularCompilerOptions": {
+    "strictTemplates": true
+  },
+  "include": ["src", "tests"]
+}

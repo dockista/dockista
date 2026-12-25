@@ -1,0 +1,33 @@
+/* Scoped to .dk-theme-graphite (not bare .dk-root) so it can coexist
+   with dark.css/light.css — see dark.css for the default-theme rationale. */
+.dk-root.dk-theme-graphite {
+  --dk-color-background: #1a1d21;
+  --dk-color-surface: #22262b;
+  --dk-color-text: #d4d8dc;
+  --dk-color-scheme: dark;
+  --dk-color-border: #2e3338;
+  --dk-color-header-bg: #1e2227;
+  --dk-color-tab-bg: #1e2227;
+  --dk-color-tab-bg-active: #22262b;
+  --dk-color-tab-bg-hover: #2a2f35;
+  --dk-color-tab-text: #8b9299;
+  --dk-color-tab-text-active: #d4d8dc;
+  --dk-color-tab-focused-bg: #4a8fe7;
+  --dk-color-tab-focused-text: #8ab4ff;
+  --dk-color-splitter: transparent;
+  --dk-color-splitter-hover: #4a8fe7;
+  --dk-color-drop-indicator-bg: rgba(74, 143, 231, 0.2);
+  --dk-color-drop-indicator-border: #4a8fe7;
+  --dk-color-control: #8b9299;
+  --dk-color-control-hover: #d4d8dc;
+  --dk-color-focus-ring: #4a9eff;
+  --dk-color-badge-text: #000000;
+  --dk-color-guide: #ff5c93;
+  --dk-header-height: 32px;
+  --dk-tab-padding: 0 12px;
+  --dk-border-radius: 0px;
+  --dk-font-family: system-ui, -apple-system, sans-serif;
+  --dk-font-size: 13px;
+  --dk-shadow-drag: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --dk-transition-speed: 150ms;
+}

@@ -1,0 +1,6 @@
+export { createDockistaPlugin } from './plugin'
+export type { DockistaPluginOptions } from './plugin'
+export { Dockista } from './dockista'
+export { useDockista, usePanel, usePanelEvents, usePanelState } from './use-dockista'
+export { emptyComponent, headerComponents, tabComponents } from './components'
+export type { UseDockista } from './use-dockista'

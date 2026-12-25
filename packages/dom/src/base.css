@@ -1,0 +1,433 @@
+/* Theme colors are used as background-color, not as background: a theme from a stranger could
+   otherwise make the browser load a url(). */
+.dk-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  /* Scrolls when the minimum sizes need more room than there is. */
+  overflow: auto;
+  font-family: var(--dk-font-family, system-ui, sans-serif);
+  font-size: var(--dk-font-size, 13px);
+  background-color: var(--dk-color-background, #1e1e1e);
+  color: var(--dk-color-text, #d4d4d4);
+  /* Native scrollbars and form controls inside the panels. */
+  color-scheme: var(--dk-color-scheme, dark);
+}
+.dk-root--maximized { overflow: hidden; }
+
+.dk-row, .dk-column {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+.dk-row { grid-auto-flow: column; }
+.dk-column { grid-auto-flow: row; }
+
+.dk-stack {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.dk-header {
+  display: flex;
+  /* Tabs stretch to the full header height so each reads as a real tab, not a
+     short label floating mid-header. Controls keep their own align-items:center. */
+  align-items: stretch;
+  height: var(--dk-header-height, 32px);
+  background-color: var(--dk-color-header-bg, #2d2d2d);
+  border-bottom: 1px solid var(--dk-color-border, #3c3c3c);
+  user-select: none;
+  /* Otherwise a long press on iOS selects text. */
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* headerPosition — 'top' (default) needs no extra rule since .dk-stack's
+   own flex-direction: column already puts the header (first in DOM order) at the top.
+   'bottom' flips the VISUAL order via flex-direction: column-reverse WITHOUT touching
+   DOM order, so every index-based lookup (header search, target[i] reconciliation in
+   renderer.ts) stays valid. */
+.dk-stack.dk-header-bottom {
+  flex-direction: column-reverse;
+}
+.dk-stack.dk-header-bottom > .dk-header {
+  border-bottom: none;
+  border-top: 1px solid var(--dk-color-border, #3c3c3c);
+}
+
+/* Tabs at the side. Only the direct child: a panel may contain another layout. */
+.dk-stack.dk-header-left { flex-direction: row; }
+.dk-stack.dk-header-right { flex-direction: row-reverse; }
+.dk-header-left > .dk-header, .dk-header-right > .dk-header {
+  flex-direction: column;
+  width: var(--dk-side-header-width, var(--dk-header-height, 32px));
+  height: auto;
+  border-bottom: none;
+  border-right: 1px solid var(--dk-color-border, #3c3c3c);
+}
+.dk-header-right > .dk-header {
+  border-right: none;
+  border-left: 1px solid var(--dk-color-border, #3c3c3c);
+}
+.dk-header-left > .dk-header > :is(.dk-tabs, .dk-controls),
+.dk-header-right > .dk-header > :is(.dk-tabs, .dk-controls) {
+  flex-direction: column;
+  min-height: 0;
+}
+.dk-header-left > .dk-header > .dk-tabs--scroll,
+.dk-header-right > .dk-header > .dk-tabs--scroll {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+.dk-header-left > .dk-header > .dk-tabs > .dk-tab,
+.dk-header-right > .dk-header > .dk-tabs > .dk-tab {
+  /* `horizontal-tb` keeps the text level. It then needs a wider --dk-side-header-width. */
+  writing-mode: var(--dk-side-tab-writing-mode, vertical-rl);
+  max-width: none;
+  max-height: var(--dk-tab-max-width, 200px);
+  padding: 0;
+  padding-inline: var(--dk-side-tab-padding, 12px);
+  border-radius: 0;
+}
+.dk-header-left > .dk-header > .dk-tabs > .dk-tab + .dk-tab,
+.dk-header-right > .dk-header > .dk-tabs > .dk-tab + .dk-tab {
+  border: none;
+  border-top: 1px solid var(--dk-color-border, #3c3c3c);
+}
+.dk-header-left > .dk-header > .dk-tabs > .dk-tab--active::before,
+.dk-header-right > .dk-header > .dk-tabs > .dk-tab--active::before {
+  width: 2px;
+  height: auto;
+  bottom: 0;
+  right: auto;
+}
+.dk-header-right > .dk-header > .dk-tabs > .dk-tab--active::before {
+  left: auto;
+  right: 0;
+}
+
+.dk-tabs {
+  display: flex;
+  flex: 1;
+  align-items: stretch;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.dk-tab {
+  display: flex;
+  align-items: center;
+  /* full header height (parent stretches) so the tab is a real target, not a
+     mid-header label; position:relative anchors the active-tab accent bar. */
+  position: relative;
+  padding: var(--dk-tab-padding, 0 14px);
+  background-color: var(--dk-color-tab-bg, #2d2d2d);
+  color: var(--dk-color-tab-text, #969696);
+  cursor: pointer;
+  white-space: nowrap;
+  border-radius: var(--dk-border-radius, 0) var(--dk-border-radius, 0) 0 0;
+  transition: background-color var(--dk-transition-speed, 150ms), color var(--dk-transition-speed, 150ms);
+  /* A finger scrolls the tabs. One that rests picks a tab up, see drag-system.ts. */
+  touch-action: manipulation;
+}
+/* hairline divider between adjacent tabs only (none leading the first tab). */
+.dk-tab + .dk-tab { border-inline-start: 1px solid var(--dk-color-border, #3c3c3c); }
+
+.dk-tab:not(.dk-tab--active):hover {
+  background-color: var(--dk-color-tab-bg-hover, #353535);
+  color: var(--dk-color-tab-text-active, #ffffff);
+}
+.dk-tab--active {
+  /* active tab bg = content surface (see theme tokens) so it reads as the front
+     tab connected to its panel, not a recessed hole. */
+  background-color: var(--dk-color-tab-bg-active, #1e1e1e);
+  color: var(--dk-color-tab-text-active, #ffffff);
+}
+/* Active indicator: a crisp accent bar across the TOP of the full-height tab —
+   replaces the old inset -2px box-shadow that floated mid-header. The active tab
+   also hides the divider after it for a clean seam. */
+.dk-tab--active::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: var(--dk-color-tab-focused-bg, #4d8bf0);
+}
+.dk-tab--active + .dk-tab { border-inline-start-color: transparent; }
+
+/* Declared after .dk-tab--active so it
+   wins the `color` cascade when a focused tab is also the active one — an
+   AA-compliant token (colorTabFocusedText), not a hardcoded color. */
+.dk-tab--focused {
+  color: var(--dk-color-tab-focused-text, #8ab4ff);
+}
+
+.dk-tab__title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The buttons in a header are 24px wide and high, the smallest comfortable target. The tab's
+   own padding makes room for the close button, so that its icon stays where the padding ends. */
+.dk-tab__close {
+  margin-inline: 3px -5px;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* A real <button>, not a <span> — strip native button chrome. */
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: var(--dk-color-control, #969696);
+}
+.dk-tab__close:hover { color: var(--dk-color-control-hover, #ffffff); }
+
+/* Tabs beyond the strip's width stay reachable via
+   horizontal scroll instead of being clipped by .dk-tabs' inherited overflow: hidden.
+   max-width caps each tab so .dk-tab__title's already-declared text-overflow: ellipsis
+   actually engages; flex-shrink: 0 stops flex from squeezing tabs narrower than that
+   cap (which would just fit more of them in and never trigger the scroll).
+   No scrollbar: a classic one takes half of the header's height. The wheel, the keyboard
+   and a drag to the end of the strip scroll instead (renderer.ts, drag-system.ts). */
+.dk-tabs--scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+.dk-tabs--scroll::-webkit-scrollbar { display: none; }
+.dk-tabs--scroll .dk-tab {
+  max-width: var(--dk-tab-max-width, 200px);
+  flex-shrink: 0;
+}
+
+
+.dk-controls {
+  display: flex;
+  align-items: center;
+  padding: 0 4px;
+  gap: 2px;
+}
+.dk-controls > * {
+  cursor: pointer;
+  min-width: 24px;
+  min-height: 24px;
+  transition: color var(--dk-transition-speed, 150ms);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--dk-color-control, #969696);
+  /* The maximize/restore control is a real <button> — strip native button chrome so it
+     looks like a plain icon. */
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+}
+.dk-controls > *:hover {
+  color: var(--dk-color-control-hover, #ffffff);
+}
+/* A press on the icon must hit the button, which stays when the icon is replaced. */
+.dk-controls svg, .dk-tab__close svg { pointer-events: none; }
+
+/* The UA default focus ring is easy to miss on tabs and is
+   effectively invisible on the 4px, normally-transparent splitter — give
+   every keyboard-focusable control an explicit, themeable ring. */
+.dk-tab:focus-visible,
+.dk-splitter:focus-visible,
+.dk-tab__close:focus-visible,
+.dk-controls > *:focus-visible {
+  outline: 2px solid var(--dk-color-focus-ring, #4a9eff);
+  outline-offset: -2px;
+}
+
+.dk-content {
+  flex: 1;
+  position: relative;
+  overflow: auto;
+  background-color: var(--dk-color-surface, #252526);
+}
+/* A single panel without a stack. */
+.dk-root > .dk-content {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+/* A `display` in a class beats the browser's own rule for [hidden], also in a class that a
+   panel puts on its element. Only the renderer's elements: hidden="until-found" inside a
+   panel must keep working. */
+.dk-controls > [hidden],
+.dk-content[hidden] {
+  display: none !important;
+}
+
+.dk-splitter {
+  position: relative;
+  z-index: var(--dk-z-splitter, 2);
+  background-color: var(--dk-color-splitter, transparent);
+  transition: background-color var(--dk-transition-speed, 150ms);
+  touch-action: none;
+  flex-shrink: 0;
+  /* The border in forced-colors mode must not widen it beyond its track. */
+  box-sizing: border-box;
+}
+.dk-splitter:hover, .dk-splitter--dragging {
+  background-color: var(--dk-color-splitter-hover, #007acc);
+}
+.dk-splitter--horizontal {
+  width: var(--dk-splitter-size, 4px);
+  cursor: ew-resize;
+}
+.dk-splitter--vertical {
+  height: var(--dk-splitter-size, 4px);
+  cursor: ns-resize;
+}
+/* Easier to hit than the line that shows. Not wider with a mouse, because it covers the edge
+   of the panels, where their scrollbars are. */
+.dk-splitter::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.dk-splitter--horizontal::before { inset-inline: -4px; }
+.dk-splitter--vertical::before { inset-block: -4px; }
+@media (pointer: coarse) {
+  .dk-splitter--horizontal::before { inset-inline: -10px; }
+  .dk-splitter--vertical::before { inset-block: -10px; }
+}
+
+.dk-drag-proxy {
+  position: fixed;
+  /* Undo what browsers set for popovers. */
+  inset: auto;
+  margin: 0;
+  border: none;
+  overflow: visible;
+  z-index: var(--dk-z-drag-proxy, 10000);
+  pointer-events: none;
+  opacity: 0.85;
+  box-shadow: var(--dk-shadow-drag, 0 4px 12px rgba(0,0,0,0.3));
+  padding: 4px 12px;
+  background-color: var(--dk-color-header-bg, #2d2d2d);
+  color: var(--dk-color-tab-text-active, #fff);
+  font-size: var(--dk-font-size, 13px);
+  border-radius: var(--dk-border-radius, 0);
+}
+
+/* Your own drag image, without the look of the built-in one. */
+.dk-drag-proxy--custom { padding: 0; background: none; box-shadow: none; opacity: 1; }
+
+.dk-drop-indicator {
+  display: none;
+  position: absolute;
+  z-index: var(--dk-z-drop-indicator, 9999);
+  background-color: var(--dk-color-drop-indicator-bg, rgba(0,122,204,0.2));
+  /* solid accent border reads as "the panel lands in this region" more clearly than
+     the old dashed outline; the region itself is now the resulting half/full panel
+     (see drop-zones.ts preview), not the narrow hit strip. */
+  border: 2px solid var(--dk-color-drop-indicator-border, #007acc);
+  box-sizing: border-box;
+  border-radius: var(--dk-border-radius, 0);
+  /* Per-property (not the old blanket `all`-property transition) so only
+     the properties the drag loop actually writes (showIndicator in
+     drag-system.ts) animate, and driven by the shared --dk-transition-speed
+     token so a theme's 0ms genuinely disables it -- the old hardcoded
+     200ms/ease pair ignored the token entirely. */
+  transition:
+    top var(--dk-transition-speed, 150ms) ease,
+    left var(--dk-transition-speed, 150ms) ease,
+    width var(--dk-transition-speed, 150ms) ease,
+    height var(--dk-transition-speed, 150ms) ease;
+  pointer-events: none;
+}
+.dk-drop-indicator--visible { display: block; }
+/* A line instead of an area for a drop beside something: put this class on the root. */
+.dk-root.dk-drop-lines .dk-drop-indicator:is([data-position='left'], [data-position='right'], [data-position='top'], [data-position='bottom']) {
+  border-width: 0;
+  background: none;
+}
+.dk-root.dk-drop-lines .dk-drop-indicator[data-position='left'] { border-inline-start-width: 4px; }
+.dk-root.dk-drop-lines .dk-drop-indicator[data-position='right'] { border-inline-end-width: 4px; }
+.dk-root.dk-drop-lines .dk-drop-indicator[data-position='top'] { border-top-width: 4px; }
+.dk-root.dk-drop-lines .dk-drop-indicator[data-position='bottom'] { border-bottom-width: 4px; }
+
+/* The drop indicator is the most motion-heavy element in the UI (it
+   chases the pointer across the whole drag) -- honor the OS-level reduced
+   motion preference regardless of what --dk-transition-speed is set to. */
+@media (prefers-reduced-motion: reduce) {
+  .dk-drop-indicator {
+    transition: none;
+  }
+}
+
+.dk-maximized {
+  position: absolute !important;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: var(--dk-z-maximized, 100);
+}
+/* Everything the maximized stack covers. Without this, panel content with a higher z-index
+   would show through, and the keyboard could reach what nobody sees. The size stays, so the
+   panels do not have to draw again. */
+.dk-covered { visibility: hidden; }
+.dk-hidden, .dk-splitter[hidden] { display: none !important; }
+
+/* Tab drags show a grabbing hand; splitter drags should keep a resize
+   cursor. Both still need user-select:none document-wide so text doesn't get
+   selected while the pointer sweeps across other panes mid-drag. */
+body.dk-dragging-tab, body.dk-dragging-tab * {
+  cursor: grabbing !important;
+  user-select: none;
+}
+
+body.dk-dragging-splitter, body.dk-dragging-splitter * {
+  user-select: none;
+}
+/* The resize cursor must stay when the pointer leaves the thin splitter. The direction comes
+   from a class on body: with :has() the browser checked every element of the page for each
+   change during the drag. */
+body.dk-dragging-splitter--horizontal, body.dk-dragging-splitter--horizontal * {
+  cursor: ew-resize !important;
+}
+body.dk-dragging-splitter--vertical, body.dk-dragging-splitter--vertical * {
+  cursor: ns-resize !important;
+}
+
+/* Iframes (charts, embedded content) swallow pointer events the host page
+   never sees, breaking drag tracking when the cursor crosses one. Disable
+   pointer-events on all iframes for the duration of any drag/resize. */
+body.dk-dragging-tab iframe, body.dk-dragging-splitter iframe {
+  pointer-events: none;
+}
+
+/* Active-tab, splitter and drop-indicator cues rely on
+   background/box-shadow, which forced-colors mode (Windows High Contrast)
+   strips — fall back to system colors so each stays distinguishable. */
+@media (forced-colors: active) {
+  .dk-tab--active {
+    border-top: 2px solid Highlight;
+  }
+  .dk-splitter {
+    border: 1px solid ButtonText;
+  }
+  .dk-drop-indicator {
+    border-color: Highlight;
+  }
+}

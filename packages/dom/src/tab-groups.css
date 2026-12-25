@@ -1,0 +1,76 @@
+/* At least 3:1 on the headers of all themes, on black and on white. */
+:where(.dk-root) {
+  --dk-group-blue: #3a80f4;
+  --dk-group-red: #e5484d;
+  --dk-group-orange: #d6610a;
+  --dk-group-green: #2a9355;
+  --dk-group-cyan: #0e8fa3;
+  --dk-group-purple: #9466f0;
+  --dk-group-pink: #db4596;
+  --dk-group-grey: #828282;
+}
+.dk-tab-group {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  box-sizing: border-box;
+  min-width: 24px;
+  min-height: 24px;
+  max-width: var(--dk-tab-max-width, 200px);
+  margin-inline: 4px;
+  padding: 0;
+  padding-inline: 7px;
+  border: 1px solid var(--dk-tab-group-color, var(--dk-group-grey));
+  border-radius: 4px;
+  background: none;
+  color: var(--dk-color-tab-text-active, #ffffff);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.dk-tab-group:hover { background-color: var(--dk-color-tab-bg-hover, #353535); }
+.dk-tab-group:focus-visible, .dk-group-dot:focus-visible {
+  outline: 2px solid var(--dk-color-focus-ring, #4a9eff);
+  outline-offset: 1px;
+}
+.dk-tab-group__title { overflow: hidden; text-overflow: ellipsis; }
+.dk-tab-group__title::before, .dk-tab--grouped::after { content: ''; }
+/* The colour is the information here, so high contrast mode must not replace it. */
+.dk-tab-group__title::before, .dk-group-dot, .dk-tab--grouped::after {
+  background-color: var(--dk-tab-group-color, var(--dk-group-grey));
+  forced-color-adjust: none;
+}
+.dk-tab-group__title::before, .dk-group-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.dk-tab-group__title:not(:empty)::before { margin-inline-end: 6px; }
+/* On the side of the panel. The mark of the active tab is on the other one. */
+.dk-tab--grouped::after { position: absolute; inset: auto 0 0; height: 2px; }
+
+/* Tabs at the side, see base.css. */
+[aria-orientation='vertical'] > .dk-tab-group {
+  writing-mode: var(--dk-side-tab-writing-mode, vertical-rl);
+  max-width: 100%;
+  max-height: var(--dk-tab-max-width, 200px);
+  margin: 4px 0;
+}
+[aria-orientation='vertical'] > .dk-tab--grouped::after { inset: 0 0 0 auto; width: 2px; height: auto; }
+.dk-header-right > .dk-header > .dk-tabs > .dk-tab--grouped::after { inset: 0 auto 0 0; }
+
+.dk-group-title { margin: 4px 12px; }
+.dk-group-colors { display: flex; gap: 4px; padding: 4px 12px; }
+.dk-group-colors > .dk-group-dot {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  color: #ffffff;
+  font: inherit;
+  cursor: pointer;
+}
+.dk-group-dot[aria-checked='true']::before { content: '\2713'; }

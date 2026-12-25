@@ -1,0 +1,93 @@
+/* Also resets what browsers set for [popover]: centring, padding, colours. */
+.dk-menu {
+  position: fixed;
+  inset: 0 auto auto 0;
+  /* Only where there is no top layer. */
+  z-index: var(--dk-z-menu, 10001);
+  box-sizing: border-box;
+  width: max-content;
+  min-width: 160px;
+  /* Of the window without its scrollbars. */
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0;
+  padding: 4px 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  /* Check, icon, label, shortcut. A column that no item uses takes no space. */
+  display: grid;
+  grid-template-columns: auto auto 1fr auto;
+  align-content: start;
+  background-color: var(--dk-color-header-bg, #2d2d2d);
+  color: var(--dk-color-tab-text-active, #ffffff);
+  border: 1px solid var(--dk-color-border, #3c3c3c);
+  border-radius: var(--dk-border-radius, 0);
+  box-shadow: var(--dk-shadow-drag, 0 4px 12px rgba(0,0,0,0.3));
+  font-family: var(--dk-font-family, system-ui, sans-serif);
+  font-size: var(--dk-font-size, 13px);
+  user-select: none;
+}
+.dk-menu > * { grid-column: 1 / -1; }
+
+.dk-menu__item {
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: center;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+.dk-menu__item:hover { background-color: var(--dk-color-tab-bg-hover, #353535); }
+.dk-menu__item:focus-visible {
+  outline: 2px solid var(--dk-color-focus-ring, #4a9eff);
+  outline-offset: -2px;
+}
+.dk-menu__item[aria-disabled] {
+  opacity: 0.5;
+  cursor: default;
+}
+.dk-menu__item[aria-checked]::before {
+  content: '';
+  grid-column: 1;
+  width: 20px;
+}
+.dk-menu__item[aria-checked='true']::before {
+  content: '\2713';
+  /* aria-checked says it already. Older browsers skip this line. */
+  content: '\2713' / '';
+}
+
+.dk-menu__icon {
+  grid-column: 2;
+  display: flex;
+  width: 22px;
+}
+.dk-menu__label {
+  grid-column: 3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dk-menu__shortcut {
+  grid-column: 4;
+  margin-inline-start: 24px;
+  opacity: 0.7;
+}
+
+.dk-menu__separator {
+  height: 1px;
+  margin: 4px 0;
+  background-color: var(--dk-color-border, #3c3c3c);
+}
+
+/* Backgrounds and opacity say nothing in Windows High Contrast. */
+@media (forced-colors: active) {
+  .dk-menu__item:is(:hover, :focus) {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+  .dk-menu__item[aria-disabled] {
+    color: GrayText;
+    opacity: 1;
+  }
+  .dk-menu__separator { background: CanvasText; }
+}

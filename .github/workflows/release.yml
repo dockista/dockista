@@ -1,0 +1,120 @@
+# Publishes the seven @dockista/* packages to npm when a v* tag is pushed.
+#
+# Authentication is npm trusted publishing (OIDC): npm trusts this file in this repository
+# together with the "npm" environment. There is no npm token to store. Renaming this file
+# or the environment breaks publishing until the setup on npm is changed as well.
+# The setup and the release steps are described in docs/releasing.md.
+
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  # A manual run on a branch builds and packs without publishing.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install pnpm (version from package.json)
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      # No dependency cache here: a release should not depend on what another run stored.
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Check that the tag matches every package version
+        if: github.ref_type == 'tag'
+        run: |
+          for file in packages/*/package.json; do
+            version=$(node -p "require('./$file').version")
+            if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+              echo "::error file=$file::version is $version, but the tag is $GITHUB_REF_NAME"
+              exit 1
+            fi
+          done
+
+      - name: Guard against internal ticket ids
+        run: bash .github/check-comments.sh
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build, typecheck, test, lint
+        run: pnpm turbo build typecheck test lint
+
+      # Uses the Chrome that is installed on the runner.
+      - name: Test in a real browser
+        run: pnpm test:browser
+
+      - name: Check package contents
+        run: pnpm --filter './packages/*' exec publint --strict
+
+      # pnpm replaces the workspace:^ ranges with real versions while packing.
+      - name: Pack
+        run: pnpm --filter './packages/*' exec pnpm pack --pack-destination "$GITHUB_WORKSPACE/tarballs"
+
+      - name: Upload tarballs
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tarballs
+          path: tarballs/*.tgz
+          if-no-files-found: error
+
+  # Only this job can publish. It runs no code from the repository or its dependencies, it
+  # just uploads the tarballs from the build job.
+  publish:
+    needs: build
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Download tarballs
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: tarballs
+          path: tarballs
+
+      # npm rather than pnpm: npm documents trusted publishing, pnpm 10 does not.
+      # Dependencies come first. A version that is already on npm is skipped, so a run that
+      # stopped halfway can simply be started again.
+      - name: Publish
+        run: |
+          version=${GITHUB_REF_NAME#v}
+          case $version in
+            *-*) dist_tag=next ;;
+            *) dist_tag=latest ;;
+          esac
+          for name in core theme dom popout react vue angular; do
+            package=@dockista/$name
+            if [ "$(npm view "$package@$version" version 2>/dev/null)" = "$version" ]; then
+              echo "$package@$version is already on npm, skipping"
+              continue
+            fi
+            npm publish "./tarballs/dockista-$name-$version.tgz" --access public --provenance --tag "$dist_tag"
+          done

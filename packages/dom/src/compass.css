@@ -1,0 +1,73 @@
+.dk-compass {
+  --dk-field: max(36px, var(--dk-compass-size, 40px));
+  position: absolute;
+  z-index: var(--dk-z-compass, 10000);
+  display: grid;
+  /* The fields are where they say, also in a layout from right to left. */
+  direction: ltr;
+  pointer-events: none;
+}
+.dk-compass[hidden], .dk-compass__field[hidden] { display: none; }
+/* The tracks stay when a field is missing, so the others keep their place. */
+.dk-compass--cross {
+  grid-template: repeat(3, var(--dk-field)) / repeat(3, var(--dk-field));
+  gap: 4px;
+}
+.dk-compass--rim {
+  box-sizing: border-box;
+  /* Leaves the strip along the rim free, where edges() takes a drop. */
+  padding: 14px;
+  grid-template: auto 1fr auto / auto 1fr auto;
+}
+
+.dk-compass__field {
+  position: relative;
+  box-sizing: border-box;
+  grid-area: 2 / 2;
+  place-self: center;
+  width: var(--dk-field);
+  height: var(--dk-field);
+  border: 1px solid var(--dk-color-border, #3c3c3c);
+  border-radius: var(--dk-compass-radius, 4px);
+  background-color: var(--dk-color-header-bg, #2d2d2d);
+  color: var(--dk-color-tab-text, #969696);
+  box-shadow: var(--dk-shadow-drag, 0 4px 12px rgba(0, 0, 0, 0.3));
+  /* Found by the compass at the position of the pointer. */
+  pointer-events: auto;
+}
+.dk-compass__field--left { grid-area: 2 / 1; }
+.dk-compass__field--right { grid-area: 2 / 3; }
+.dk-compass__field--top { grid-area: 1 / 2; }
+.dk-compass__field--bottom { grid-area: 3 / 2; }
+/* Only while the preview shows as well. Without it a rule of the app forbids this drop. */
+.dk-drop-indicator--visible ~ .dk-compass > .dk-compass__field--active {
+  border-color: var(--dk-color-drop-indicator-border, #007acc);
+  box-shadow: inset 0 0 0 2px var(--dk-color-drop-indicator-border, #007acc);
+  color: var(--dk-color-tab-text-active, #ffffff);
+}
+
+/* A small layout with the part filled that the panel will take. */
+.dk-compass__field::before, .dk-compass__field::after {
+  content: '';
+  position: absolute;
+  inset: 25%;
+}
+.dk-compass__field::before { border: 1px solid; }
+.dk-compass__field::after { background-color: currentColor; }
+.dk-compass__field--left::after { right: 50%; }
+.dk-compass__field--right::after { left: 50%; }
+.dk-compass__field--top::after { bottom: 50%; }
+.dk-compass__field--bottom::after { top: 50%; }
+
+@media (forced-colors: active) {
+  .dk-compass__field {
+    forced-color-adjust: none;
+    border-color: CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+  .dk-compass__field--active {
+    background-color: Highlight;
+    color: HighlightText;
+  }
+}

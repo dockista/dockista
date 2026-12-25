@@ -1,0 +1,78 @@
+{
+  "name": "@dockista/react",
+  "version": "0.1.0",
+  "description": "React bindings for dockista: dockable, resizable panel layouts with tabs.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Andreas Köhn",
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dockista/dockista.git",
+    "directory": "packages/react"
+  },
+  "homepage": "https://github.com/dockista/dockista/tree/main/packages/react#readme",
+  "bugs": {
+    "url": "https://github.com/dockista/dockista/issues"
+  },
+  "keywords": [
+    "dockista",
+    "react",
+    "react-component",
+    "docking",
+    "dock-layout",
+    "split-pane",
+    "resizable",
+    "tabs",
+    "panels",
+    "dashboard"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup",
+    "prepack": "turbo build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src/"
+  },
+  "peerDependencies": {
+    "@dockista/core": "workspace:^",
+    "@dockista/dom": "workspace:^",
+    "react": "^18 || ^19",
+    "react-dom": "^18 || ^19"
+  },
+  "devDependencies": {
+    "@dockista/core": "workspace:^",
+    "@dockista/dom": "workspace:^",
+    "@testing-library/react": "^16.3.2",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
+  }
+}

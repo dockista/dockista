@@ -1,0 +1,39 @@
+/* Bare .dk-root is the DEFAULT theme (dark) so a lone `.dk-root` element
+   is still themed even with no `dk-theme-*` class. `.dk-root.dk-theme-dark`
+   (specificity 0,2,0) shares this block via a comma selector rather than
+   duplicating it, and still wins over another theme's bare selector if one
+   were ever added — it doesn't need to here, since only this file defines a
+   bare `.dk-root` rule. Adding `.dk-theme-light`/`.dk-theme-graphite` on the
+   root switches away from this default (see light.css/graphite.css). */
+.dk-root,
+.dk-root.dk-theme-dark {
+  --dk-color-background: #1e1e1e;
+  --dk-color-surface: #252526;
+  --dk-color-text: #d4d4d4;
+  --dk-color-scheme: dark;
+  --dk-color-border: #3c3c3c;
+  --dk-color-header-bg: #2d2d2d;
+  --dk-color-tab-bg: #2d2d2d;
+  --dk-color-tab-bg-active: #252526;
+  --dk-color-tab-bg-hover: #353535;
+  --dk-color-tab-text: #969696;
+  --dk-color-tab-text-active: #ffffff;
+  --dk-color-tab-focused-bg: #4d8bf0;
+  --dk-color-tab-focused-text: #8ab4ff;
+  --dk-color-splitter: transparent;
+  --dk-color-splitter-hover: #007acc;
+  --dk-color-drop-indicator-bg: rgba(0, 122, 204, 0.2);
+  --dk-color-drop-indicator-border: #007acc;
+  --dk-color-control: #969696;
+  --dk-color-control-hover: #ffffff;
+  --dk-color-focus-ring: #4a9eff;
+  --dk-color-badge-text: #000000;
+  --dk-color-guide: #ff5c93;
+  --dk-header-height: 32px;
+  --dk-tab-padding: 0 12px;
+  --dk-border-radius: 0px;
+  --dk-font-family: system-ui, -apple-system, sans-serif;
+  --dk-font-size: 13px;
+  --dk-shadow-drag: 0 4px 12px rgba(0, 0, 0, 0.3);
+  --dk-transition-speed: 150ms;
+}

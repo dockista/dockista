@@ -1,0 +1,58 @@
+/* The layout lies inside the padding edges.ts sets, the areas lie on that padding. */
+.dk-root { box-sizing: border-box; }
+
+.dk-edge {
+  position: absolute;
+  display: flex;
+  background-color: var(--dk-color-surface, #252526);
+}
+.dk-edge--left { inset-block: 0; left: 0; }
+.dk-edge--right { inset-block: 0; right: 0; }
+.dk-edge--top { top: 0; }
+.dk-edge--bottom { bottom: 0; }
+
+.dk-edge__body {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+/* Only the tabs are left. The panels stay in the document and keep their state. */
+.dk-edge--closed > .dk-edge__body > .dk-stack > .dk-content { display: none; }
+
+.dk-edge--peek {
+  z-index: var(--dk-z-peek, 250);
+  box-shadow: var(--dk-shadow-floating, var(--dk-shadow-drag, 0 4px 12px rgba(0, 0, 0, 0.3)));
+  animation: dk-peek var(--dk-transition-speed, 150ms) ease-out;
+}
+@keyframes dk-peek { from { opacity: 0.4; } }
+@media (prefers-reduced-motion: reduce) {
+  .dk-edge--peek { animation: none; }
+}
+
+.dk-edge__sash {
+  position: absolute;
+  z-index: 1;
+  background-color: var(--dk-color-splitter, transparent);
+  touch-action: none;
+}
+.dk-edge__sash:hover, .dk-edge__sash:active { background-color: var(--dk-color-splitter-hover, #007acc); }
+.dk-edge__sash:focus-visible { outline: 2px solid var(--dk-color-focus-ring, #4a9eff); }
+.dk-edge--left > .dk-edge__sash, .dk-edge--right > .dk-edge__sash {
+  inset-block: 0;
+  width: var(--dk-splitter-size, 4px);
+  cursor: ew-resize;
+}
+.dk-edge--top > .dk-edge__sash, .dk-edge--bottom > .dk-edge__sash {
+  inset-inline: 0;
+  height: var(--dk-splitter-size, 4px);
+  cursor: ns-resize;
+}
+.dk-edge--left > .dk-edge__sash { right: 0; }
+.dk-edge--right > .dk-edge__sash { left: 0; }
+.dk-edge--top > .dk-edge__sash { bottom: 0; }
+.dk-edge--bottom > .dk-edge__sash { top: 0; }
+
+@media (forced-colors: active) {
+  .dk-edge--peek { border: 2px solid CanvasText; }
+}

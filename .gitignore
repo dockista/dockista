@@ -1,0 +1,18 @@
+node_modules/
+dist/
+coverage/
+.turbo/
+*.tsbuildinfo
+
+# Local planning/working docs — not part of the published project.
+docs/plans/
+
+.DS_Store
+*.local
+test-results/
+playwright-report/
+.playwright-mcp/
+
+
+# Local `pnpm pack` output, see docs/releasing.md
+tarballs/

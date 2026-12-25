@@ -1,0 +1,113 @@
+/* Lies over the layout without taking its clicks. */
+.dk-floating-layer {
+  position: absolute;
+  inset: 0;
+  z-index: var(--dk-z-floating, 200);
+  /* Windows are numbered from 1 up. That must not reach out of this layer. */
+  isolation: isolate;
+  pointer-events: none;
+}
+
+.dk-float {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  border: 1px solid var(--dk-color-border, #3c3c3c);
+  border-radius: var(--dk-border-radius, 0);
+  background-color: var(--dk-color-surface, #252526);
+  box-shadow: var(--dk-shadow-floating, var(--dk-shadow-drag, 0 4px 12px rgba(0, 0, 0, 0.3)));
+  pointer-events: auto;
+}
+
+.dk-float__bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  height: var(--dk-float-bar-height, 26px);
+  padding-inline: 10px 4px;
+  background-color: var(--dk-color-header-bg, #2d2d2d);
+  color: var(--dk-color-tab-text, #969696);
+  cursor: move;
+  user-select: none;
+  touch-action: none;
+}
+.dk-float__title {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dk-float__bar > button {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--dk-color-control, #969696);
+  cursor: pointer;
+}
+.dk-float__bar > button:hover { color: var(--dk-color-control-hover, #ffffff); }
+.dk-float__bar:focus-visible,
+.dk-float__bar > button:focus-visible {
+  outline: 2px solid var(--dk-color-focus-ring, #4a9eff);
+  outline-offset: -2px;
+}
+
+.dk-float__body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+/* Outside the window, so they do not cover scrollbars. */
+.dk-float__grip {
+  --dk-grip: 6px;
+  position: absolute;
+  touch-action: none;
+}
+@media (pointer: coarse) {
+  .dk-float__grip { --dk-grip: 16px; }
+}
+.dk-float__grip--n, .dk-float__grip--s { inset-inline: 0; height: var(--dk-grip); cursor: ns-resize; }
+.dk-float__grip--e, .dk-float__grip--w { inset-block: 0; width: var(--dk-grip); cursor: ew-resize; }
+.dk-float__grip--ne, .dk-float__grip--nw, .dk-float__grip--se, .dk-float__grip--sw {
+  width: calc(var(--dk-grip) * 2);
+  height: calc(var(--dk-grip) * 2);
+}
+.dk-float__grip--ne, .dk-float__grip--sw { cursor: nesw-resize; }
+.dk-float__grip--nw, .dk-float__grip--se { cursor: nwse-resize; }
+.dk-float__grip--n, .dk-float__grip--ne, .dk-float__grip--nw { top: calc(var(--dk-grip) * -1); }
+.dk-float__grip--s, .dk-float__grip--se, .dk-float__grip--sw { bottom: calc(var(--dk-grip) * -1); }
+.dk-float__grip--e, .dk-float__grip--ne, .dk-float__grip--se { right: calc(var(--dk-grip) * -1); }
+.dk-float__grip--w, .dk-float__grip--nw, .dk-float__grip--sw { left: calc(var(--dk-grip) * -1); }
+
+.dk-float--maximized > .dk-float__grip { display: none; }
+.dk-float--maximized > .dk-float__bar { cursor: default; }
+
+@media (forced-colors: active) {
+  .dk-float { border: 2px solid CanvasText; }
+}
+
+/* Any drag: no text selection, and iframes must not swallow the pointer. */
+body.dk-dragging { user-select: none; }
+body.dk-dragging iframe { pointer-events: none; }
+
+/* Where a window joins another one. */
+.dk-floating-layer > .dk-drop-indicator { z-index: 2147483647; }
+
+.dk-guide {
+  position: absolute;
+  /* Above all windows, whatever their number. */
+  z-index: 2147483647;
+  background-color: var(--dk-color-guide, #ff5c93);
+}
+.dk-guide[hidden] { display: none; }
+.dk-guide--x { width: 1px; }
+.dk-guide--y { height: 1px; }
+@media (forced-colors: active) {
+  .dk-guide { background: Highlight; forced-color-adjust: none; }
+}

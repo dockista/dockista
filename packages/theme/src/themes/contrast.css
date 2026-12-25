@@ -1,0 +1,32 @@
+/* High contrast on black: text at least 7:1, lines and icons at least 4.5:1. */
+.dk-root.dk-theme-contrast {
+  --dk-color-background: #000000;
+  --dk-color-surface: #000000;
+  --dk-color-text: #ffffff;
+  --dk-color-scheme: dark;
+  --dk-color-border: #a6a6a6;
+  --dk-color-header-bg: #1f1f1f;
+  --dk-color-tab-bg: #1f1f1f;
+  --dk-color-tab-bg-active: #000000;
+  --dk-color-tab-bg-hover: #333333;
+  --dk-color-tab-text: #d9d9d9;
+  --dk-color-tab-text-active: #ffffff;
+  --dk-color-tab-focused-bg: #ffd400;
+  --dk-color-tab-focused-text: #ffe45c;
+  --dk-color-splitter: #a6a6a6;
+  --dk-color-splitter-hover: #ffd400;
+  --dk-color-drop-indicator-bg: rgba(255, 212, 0, 0.25);
+  --dk-color-drop-indicator-border: #ffd400;
+  --dk-color-control: #ffffff;
+  --dk-color-control-hover: #ffd400;
+  --dk-color-focus-ring: #3ddcff;
+  --dk-color-badge-text: #000000;
+  --dk-color-guide: #ff5c93;
+  --dk-header-height: 32px;
+  --dk-tab-padding: 0 12px;
+  --dk-border-radius: 0px;
+  --dk-font-family: system-ui, -apple-system, sans-serif;
+  --dk-font-size: 13px;
+  --dk-shadow-drag: 0 0 0 1px #a6a6a6;
+  --dk-transition-speed: 150ms;
+}

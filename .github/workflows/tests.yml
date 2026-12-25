@@ -1,0 +1,98 @@
+# Runs on every pull request and on every push to main and develop.
+
+name: Tests
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+
+permissions:
+  contents: read
+
+# A new push to the same branch replaces the run that is still going.
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install pnpm (version from package.json)
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Guard against internal ticket ids
+        run: bash .github/check-comments.sh
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build, typecheck, test, lint
+        run: pnpm turbo build typecheck test lint
+
+      - name: Check the bundle size
+        run: node tests/size.mjs
+
+      # Uses the Chrome that is installed on the runner.
+      - name: Test in a real browser
+        run: pnpm test:browser
+
+      - name: Check package contents
+        run: pnpm --filter './packages/*' exec publint --strict
+
+  # The test job uses the versions in the lockfile. These are the ends of the supported ranges.
+  framework-versions:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: react
+            versions: react@18.2.0 react-dom@18.2.0
+          - name: vue
+            versions: vue@3.3.0
+          - name: angular
+            versions: >-
+              @angular/common@17 @angular/compiler@17 @angular/compiler-cli@17 @angular/core@17
+              @angular/platform-browser@17 @angular/platform-browser-dynamic@17
+          - name: angular
+            versions: >-
+              @angular/common@22 @angular/compiler@22 @angular/compiler-cli@22 @angular/core@22
+              @angular/platform-browser@22 @angular/platform-browser-dynamic@22
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install pnpm (version from package.json)
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm turbo build --filter='./packages/*'
+
+      - name: Test with ${{ matrix.versions }}
+        run: |
+          pnpm --filter @dockista/${{ matrix.name }} add -D ${{ matrix.versions }}
+          pnpm --filter @dockista/${{ matrix.name }} exec vitest run

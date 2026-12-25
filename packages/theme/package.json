@@ -1,0 +1,80 @@
+{
+  "name": "@dockista/theme",
+  "version": "0.1.0",
+  "description": "Dark, light, graphite and high contrast themes for dockista, plus design tokens and a small runtime theme manager.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Andreas Köhn",
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dockista/dockista.git",
+    "directory": "packages/theme"
+  },
+  "homepage": "https://github.com/dockista/dockista/tree/main/packages/theme#readme",
+  "bugs": {
+    "url": "https://github.com/dockista/dockista/issues"
+  },
+  "keywords": [
+    "dockista",
+    "theme",
+    "css",
+    "css-variables",
+    "design-tokens",
+    "dark-mode",
+    "high-contrast",
+    "docking"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./internal": {
+      "import": {
+        "types": "./dist/internal.d.ts",
+        "default": "./dist/internal.js"
+      },
+      "require": {
+        "types": "./dist/internal.d.cts",
+        "default": "./dist/internal.cjs"
+      }
+    },
+    "./dark.css": "./dist/dark.css",
+    "./light.css": "./dist/light.css",
+    "./graphite.css": "./dist/graphite.css",
+    "./contrast.css": "./dist/contrast.css",
+    "./contrast-light.css": "./dist/contrast-light.css",
+    "./auto.css": "./dist/auto.css",
+    "./spaced.css": "./dist/spaced.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup",
+    "prepack": "turbo build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src/"
+  }
+}

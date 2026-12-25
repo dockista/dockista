@@ -1,0 +1,32 @@
+/* High contrast on white, with the same limits as contrast.css. */
+.dk-root.dk-theme-contrast-light {
+  --dk-color-background: #ffffff;
+  --dk-color-surface: #ffffff;
+  --dk-color-text: #000000;
+  --dk-color-scheme: light;
+  --dk-color-border: #595959;
+  --dk-color-header-bg: #ebebeb;
+  --dk-color-tab-bg: #ebebeb;
+  --dk-color-tab-bg-active: #ffffff;
+  --dk-color-tab-bg-hover: #d6d6d6;
+  --dk-color-tab-text: #2b2b2b;
+  --dk-color-tab-text-active: #000000;
+  --dk-color-tab-focused-bg: #0037b3;
+  --dk-color-tab-focused-text: #002e99;
+  --dk-color-splitter: #595959;
+  --dk-color-splitter-hover: #0037b3;
+  --dk-color-drop-indicator-bg: rgba(0, 55, 179, 0.2);
+  --dk-color-drop-indicator-border: #0037b3;
+  --dk-color-control: #2b2b2b;
+  --dk-color-control-hover: #0037b3;
+  --dk-color-focus-ring: #8f3e00;
+  --dk-color-badge-text: #ffffff;
+  --dk-color-guide: #b0124f;
+  --dk-header-height: 32px;
+  --dk-tab-padding: 0 12px;
+  --dk-border-radius: 0px;
+  --dk-font-family: system-ui, -apple-system, sans-serif;
+  --dk-font-size: 13px;
+  --dk-shadow-drag: 0 0 0 1px #595959;
+  --dk-transition-speed: 150ms;
+}

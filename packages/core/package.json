@@ -1,0 +1,72 @@
+{
+  "name": "@dockista/core",
+  "version": "0.1.0",
+  "description": "Layout engine for dockable panels: tree model, commands and JSON serialization. No DOM, no dependencies.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Andreas Köhn",
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dockista/dockista.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://github.com/dockista/dockista/tree/main/packages/core#readme",
+  "bugs": {
+    "url": "https://github.com/dockista/dockista/issues"
+  },
+  "keywords": [
+    "dockista",
+    "docking",
+    "dock-layout",
+    "layout",
+    "layout-engine",
+    "panels",
+    "split-view",
+    "headless",
+    "typescript"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./internal": {
+      "import": {
+        "types": "./dist/internal.d.ts",
+        "default": "./dist/internal.js"
+      },
+      "require": {
+        "types": "./dist/internal.d.cts",
+        "default": "./dist/internal.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup",
+    "prepack": "turbo build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src/"
+  }
+}

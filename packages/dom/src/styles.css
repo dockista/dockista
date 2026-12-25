@@ -1,0 +1,10 @@
+/* What is published as base.css, see tsup.config.ts. */
+@import './base.css';
+@import './tabs.css';
+@import './tab-groups.css';
+@import './menu.css';
+@import './floating.css';
+@import './edges.css';
+@import './keyboard.css';
+@import './compass.css';
+@import './tab-list.css';

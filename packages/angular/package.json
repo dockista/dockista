@@ -1,0 +1,79 @@
+{
+  "name": "@dockista/angular",
+  "version": "0.1.0",
+  "description": "Angular bindings for dockista: dockable, resizable panel layouts with tabs.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Andreas Köhn",
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dockista/dockista.git",
+    "directory": "packages/angular"
+  },
+  "homepage": "https://github.com/dockista/dockista/tree/main/packages/angular#readme",
+  "bugs": {
+    "url": "https://github.com/dockista/dockista/issues"
+  },
+  "keywords": [
+    "dockista",
+    "angular",
+    "angular-component",
+    "docking",
+    "dock-layout",
+    "split-pane",
+    "resizable",
+    "tabs",
+    "panels",
+    "dashboard"
+  ],
+  "module": "./dist/fesm2022/dockista-angular.mjs",
+  "types": "./dist/types/dockista-angular.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/dockista-angular.d.ts",
+      "default": "./dist/fesm2022/dockista-angular.mjs"
+    },
+    "./package.json": {
+      "default": "./package.json"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "ng-packagr -p ng-package.json -c tsconfig.lib.json",
+    "prepack": "turbo build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src/"
+  },
+  "peerDependencies": {
+    "@dockista/core": "workspace:^",
+    "@dockista/dom": "workspace:^",
+    "@angular/core": ">=17 <23"
+  },
+  "devDependencies": {
+    "@dockista/core": "workspace:^",
+    "@dockista/dom": "workspace:^",
+    "@angular/common": "^21.2.18",
+    "@angular/compiler": "^21.2.18",
+    "@angular/compiler-cli": "^21.2.18",
+    "@angular/core": "^21.2.18",
+    "@angular/platform-browser": "^21.2.18",
+    "@angular/platform-browser-dynamic": "^21.2.18",
+    "ng-packagr": "^21.2.0",
+    "rxjs": "^7.8.0",
+    "zone.js": "~0.16.0"
+  },
+  "dependencies": {
+    "tslib": "^2.3.0"
+  }
+}
