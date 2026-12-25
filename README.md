@@ -8,6 +8,12 @@
 Dockable panels for web apps, like in an IDE or a trading terminal. Your users drag tabs to
 rearrange the screen, and you save the result as JSON.
 
+[![npm](https://img.shields.io/npm/v/@dockista/core?label=npm)](https://www.npmjs.com/org/dockista)
+[![Tests](https://github.com/dockista/dockista/actions/workflows/tests.yml/badge.svg)](https://github.com/dockista/dockista/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
+**[Quick start](#quick-start)** · **[Demos](#demos)** · **[Packages](#packages)** · **[Documentation](docs/README.md)** · **[Changelog](CHANGELOG.md)**
+
 ![A trading cockpit built with dockista: a watchlist, a candle chart, an order book, orders and a ticket as dockable cards](docs/assets/trading.webp)
 
 - **Dock and split:** drag a tab to the edge of a panel to split it, or onto the middle to stack it
@@ -194,12 +200,12 @@ If panels can be in their own window, save `popout.serialize()` instead. It incl
 Six finance desks with simulated data, each with its own look. They have repositories of their own, so you
 can copy one and start from there.
 
-| Repository | Desks |
-| --- | --- |
-| [dockista-react-demo](https://github.com/dockista/dockista-react-demo) | Trading cockpit, order management |
-| [dockista-vue-demo](https://github.com/dockista/dockista-vue-demo) | Options and risk, portfolio management |
-| [dockista-angular-demo](https://github.com/dockista/dockista-angular-demo) | FX and rates dealing |
-| [dockista-demo](https://github.com/dockista/dockista-demo) | Crypto terminal, plain JavaScript without a build step |
+| | Try it | Code |
+| --- | --- | --- |
+| React | [Trading](https://dockista.github.io/dockista-react-demo/trading/), [order management](https://dockista.github.io/dockista-react-demo/oms/) | [dockista-react-demo](https://github.com/dockista/dockista-react-demo) |
+| Vue | [Options and risk](https://dockista.github.io/dockista-vue-demo/options/), [portfolio](https://dockista.github.io/dockista-vue-demo/portfolio/) | [dockista-vue-demo](https://github.com/dockista/dockista-vue-demo) |
+| Angular | [FX and rates](https://dockista.github.io/dockista-angular-demo/fx/) | [dockista-angular-demo](https://github.com/dockista/dockista-angular-demo) |
+| JavaScript, no build step | [Crypto](https://dockista.github.io/dockista-demo/) | [dockista-demo](https://github.com/dockista/dockista-demo) |
 
 ## Limits of version 0.1
 
@@ -218,7 +224,8 @@ Found something else? Please [open an issue](https://github.com/dockista/dockist
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Report security problems as described in
+See [CONTRIBUTING.md](CONTRIBUTING.md), and [docs](docs/README.md) for how it works inside. AI agents start with
+[AGENTS.md](AGENTS.md). Report security problems as described in
 [SECURITY.md](SECURITY.md).
 
 ## License

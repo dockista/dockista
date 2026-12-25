@@ -17,10 +17,11 @@ pnpm build
 
 The packages are in `packages/`. `core` has no DOM code, `dom` renders it, and
 the React, Vue and Angular packages are thin layers on top. Run `pnpm build` again after changing a
-package, because the others use its built files.
+package, because the others use its built files. [docs/architecture.md](docs/architecture.md) explains how it
+fits together, [docs/testing.md](docs/testing.md) which kind of test to write.
 
-To see a change in a real app, use one of the [demos](README.md#demos). Clone it next to this repository,
-run `pnpm build` here and `node scripts/update-dockista.mjs` there.
+To see a change in a real app, clone one of the [demos](README.md#demos) next to this repository, run
+`pnpm build` here and `pnpm link ../dockista/packages/dom` there. `pnpm install --force` goes back to npm.
 
 ## Before you open a pull request
 
